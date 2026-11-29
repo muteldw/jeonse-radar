@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T10:45+09:00",
+ "generated_at": "2026-11-30T08:01+09:00",
  "budget_eok": 12.0,
  "weights": {
   "station": 1.3,
@@ -36,7 +36,7 @@
     "11500",
     "11470"
    ],
-   "count": 623
+   "count": 622
   },
   "seoul_sw": {
    "name": "서울 서남(구로·금천·영등포·동작·관악)",
@@ -78,7 +78,7 @@
     "11410",
     "11440"
    ],
-   "count": 723
+   "count": 722
   },
   "seoul_center": {
    "name": "서울 도심(종로·중구·용산)",
@@ -147,7 +147,7 @@
     "11710",
     "11740"
    ],
-   "count": 1474
+   "count": 1469
   },
   "anyang": {
    "name": "안양",
@@ -190,16 +190,16 @@
   "11470": {
    "name": "양천구",
    "area": "seoul_west",
-   "count": 283,
+   "count": 282,
    "center": [
     37.517,
     126.8665
    ],
-   "with_location": 283,
+   "with_location": 282,
    "bbox": [
     37.5058,
     126.8239,
-    37.549,
+    37.5469,
     126.8848
    ],
    "collected": {
@@ -456,17 +456,17 @@
   "11440": {
    "name": "마포구",
    "area": "seoul_nw",
-   "count": 234,
+   "count": 233,
    "center": [
     37.5663,
     126.9019
    ],
-   "with_location": 234,
+   "with_location": 233,
    "bbox": [
     37.5361,
     126.8792,
     37.5875,
-    126.9619
+    126.9598
    ],
    "collected": {
     "아파트": true
@@ -570,12 +570,12 @@
   "11650": {
    "name": "서초구",
    "area": "seoul_se",
-   "count": 414,
+   "count": 413,
    "center": [
     37.4837,
     127.0324
    ],
-   "with_location": 414,
+   "with_location": 413,
    "bbox": [
     37.4485,
     126.9822,
@@ -589,12 +589,12 @@
   "11680": {
    "name": "강남구",
    "area": "seoul_se",
-   "count": 385,
+   "count": 383,
    "center": [
     37.5172,
     127.0473
    ],
-   "with_location": 385,
+   "with_location": 383,
    "bbox": [
     37.4603,
     127.0183,
@@ -608,12 +608,12 @@
   "11710": {
    "name": "송파구",
    "area": "seoul_se",
-   "count": 318,
+   "count": 317,
    "center": [
     37.5145,
     127.1059
    ],
-   "with_location": 318,
+   "with_location": 317,
    "bbox": [
     37.4746,
     127.0731,
@@ -627,12 +627,12 @@
   "11740": {
    "name": "강동구",
    "area": "seoul_se",
-   "count": 357,
+   "count": 356,
    "center": [
     37.5301,
     127.1238
    ],
-   "with_location": 357,
+   "with_location": 356,
    "bbox": [
     37.5232,
     127.1213,
