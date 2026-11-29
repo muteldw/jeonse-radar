@@ -31,6 +31,8 @@ FIELDS = ["kind", "sgg", "umd", "apt", "jibun", "build_year", "area_m2", "floor"
           "deal_date", "deposit_man", "monthly_man", "contract_type", "contract_term", "use_rr"]
 STATE = ROOT / "data" / "collect_state.json"
 QUOTA_CODES = {"22", "20", "30", "31", "32"}  # 트래픽 초과·미등록 키·미승인 서비스 등
+RETRY_WAIT = 3  # 일시 오류 재시도 대기(초). 시도 횟수만큼 늘어남
+GIVE_UP_REGIONS = 3  # 한 번도 성공하지 못한 채 이만큼의 지역이 실패하면 그 자료는 이번 실행에서 건너뜀
 
 
 def months_back(n: int, today: date | None = None) -> list[str]:
@@ -119,12 +121,14 @@ def fetch_month(key: str, lawd: str, ymd: str, sgg_name: str, url: str = API, ki
                 if r.status_code in (401, 403):
                     raise ApiStop(f"HTTP {r.status_code} (활용신청·승인 확인 필요)")
                 r.raise_for_status()
+                rows, total = parse(r.text, sgg_name, kind)
                 break
-            except requests.RequestException:
+            except ApiStop:
+                raise
+            except (requests.RequestException, RuntimeError):   # 연결 오류·'API 오류 04: HTTP 에러' 같은 일시 오류
                 if attempt == 2:
                     raise
-                time.sleep(3)
-        rows, total = parse(r.text, sgg_name, kind)
+                time.sleep(RETRY_WAIT * (attempt + 1))
         out += rows
         if page * 1000 >= total or not rows:
             return out
@@ -187,6 +191,7 @@ def collect(key: str, cfg: dict, apis: dict, out_path: Path, fields: list[str], 
             continue
         ok_calls = 0
         stopped = False
+        bad_regions: set[str] = set()      # 자료 종류별로 따로 센다
         for lawd, name in cfg["regions"].items():
             if stopped:
                 break
@@ -207,7 +212,8 @@ def collect(key: str, cfg: dict, apis: dict, out_path: Path, fields: list[str], 
                     failed += 1
                     region_fail += 1
                     print(f"[경고] {label}·{kind} {name} {ymd}: {e}")
-                    if ok_calls == 0 and failed >= 3:
+                    bad_regions.add(name)
+                    if ok_calls == 0 and len(bad_regions) >= GIVE_UP_REGIONS:
                         print(f"[{label}·{kind}] 연속 실패 — 이번 실행은 건너뜁니다.")
                         stopped = True
                         break

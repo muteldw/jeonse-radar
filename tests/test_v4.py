@@ -41,6 +41,32 @@ def test():
         assert n == 1 and st.get("아파트|강서구") is True and not st.get("빌라|강서구"), st
         assert sum("RHRent" in u for u in calls) == 1, "미승인 API는 한 번 확인 후 바로 중단"
 
+    # 일시 오류(API 오류 04)는 재시도하고, 첫 지역만 계속 실패해도 다음 지역은 받는다
+    HTTP_ERR = "<response><header><resultCode>04</resultCode><resultMsg>HTTP 에러</resultMsg></header></response>"
+    fr.RETRY_WAIT = 0
+    seen = []
+    def flaky_get(url, params=None, timeout=None):
+        seen.append(params["LAWD_CD"])
+        if params["LAWD_CD"] == "11500" or seen.count(params["LAWD_CD"]) == 1:
+            return Resp(HTTP_ERR)
+        return Resp(VILLA.replace("mhouseNm", "aptNm"))
+    fr.requests.get = flaky_get
+    with tempfile.TemporaryDirectory() as td:
+        fr.STATE = Path(td) / "state.json"
+        cfg = {"regions": {"11500": "강서구", "11440": "마포구"}, "kinds": ["아파트"], "min_area_m2": 80, "months_back": 2}
+        n, failed = fr.collect("k", cfg, fr.RENT_API, Path(td) / "rent.csv", fr.FIELDS, "rent", 2, fr.keep, "전세")
+        assert n >= 1 and failed == 2, (n, failed)
+        assert seen.count("11500") == 6, "월마다 3번 시도"
+
+    # 전부 실패하면 3개 지역까지만 확인하고, 다음 자료 종류도 같은 기준으로 새로 센다
+    seen.clear()
+    fr.requests.get = lambda url, params=None, timeout=None: (seen.append(url), Resp(HTTP_ERR))[1]
+    with tempfile.TemporaryDirectory() as td:
+        fr.STATE = Path(td) / "state.json"
+        cfg = {"regions": {str(i): f"구{i}" for i in range(6)}, "kinds": ["아파트", "빌라"], "min_area_m2": 80, "months_back": 2}
+        fr.collect("k", cfg, fr.RENT_API, Path(td) / "rent.csv", fr.FIELDS, "rent", 2, fr.keep, "전세")
+        assert sum("RHRent" in u for u in seen) == sum("AptRent" in u for u in seen) == 5 * 3, len(seen)
+
     sales = [{"kind": "아파트", "sgg": "강서구", "umd": "마곡동", "apt": "A", "jibun": "1", "build_year": "2014",
               "area_m2": "84.9", "floor": "5", "deal_date": d, "deposit_man": p}
              for d, p in [("2025-03-10", "120000"), ("2025-06-10", "122000"), ("2026-05-10", "130000"), ("2026-08-10", "132000")]]
