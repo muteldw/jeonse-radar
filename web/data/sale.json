@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T14:34+09:00",
+ "generated_at": "2026-12-30T11:28+09:00",
  "budget_eok": 12.0,
  "weights": {
   "station": 1.3,
@@ -14,10 +14,10 @@
  "layout": "sgg",
  "period": {
   "from": "2024-12-01",
-  "to": "2026-12-24",
-  "rows": 76285,
+  "to": "2026-12-29",
+  "rows": 76409,
   "by_kind": {
-   "아파트": 76285
+   "아파트": 76409
   }
  },
  "areas": {
@@ -59,7 +59,7 @@
     "11590",
     "11620"
    ],
-   "count": 892
+   "count": 893
   },
   "seoul_nw": {
    "name": "서울 서북(은평·서대문·마포)",
@@ -97,7 +97,7 @@
     "11140",
     "11170"
    ],
-   "count": 270
+   "count": 271
   },
   "seoul_ne": {
    "name": "서울 동북(성동·광진·동대문·중랑·성북·강북·도봉·노원)",
@@ -126,7 +126,7 @@
     "11320",
     "11350"
    ],
-   "count": 1360
+   "count": 1362
   },
   "seoul_se": {
    "name": "서울 동남(서초·강남·송파·강동)",
@@ -147,7 +147,7 @@
     "11710",
     "11740"
    ],
-   "count": 1454
+   "count": 1449
   },
   "anyang": {
    "name": "안양",
@@ -228,12 +228,12 @@
   "11140": {
    "name": "중구",
    "area": "seoul_center",
-   "count": 53,
+   "count": 54,
    "center": [
     37.5641,
     126.9979
    ],
-   "with_location": 53,
+   "with_location": 54,
    "bbox": [
     37.548,
     126.964,
@@ -285,12 +285,12 @@
   "11215": {
    "name": "광진구",
    "area": "seoul_ne",
-   "count": 130,
+   "count": 131,
    "center": [
     37.5385,
     127.0823
    ],
-   "with_location": 130,
+   "with_location": 131,
    "bbox": [
     37.5281,
     127.0618,
@@ -304,12 +304,12 @@
   "11230": {
    "name": "동대문구",
    "area": "seoul_ne",
-   "count": 215,
+   "count": 216,
    "center": [
     37.5744,
     127.0396
    ],
-   "with_location": 215,
+   "with_location": 216,
    "bbox": [
     37.5627,
     127.0285,
@@ -418,12 +418,12 @@
   "11380": {
    "name": "은평구",
    "area": "seoul_nw",
-   "count": 292,
+   "count": 293,
    "center": [
     37.6027,
     126.9291
    ],
-   "with_location": 292,
+   "with_location": 293,
    "bbox": [
     37.5787,
     126.8919,
@@ -456,12 +456,12 @@
   "11440": {
    "name": "마포구",
    "area": "seoul_nw",
-   "count": 229,
+   "count": 228,
    "center": [
     37.5663,
     126.9019
    ],
-   "with_location": 229,
+   "with_location": 228,
    "bbox": [
     37.5361,
     126.8792,
@@ -513,12 +513,12 @@
   "11560": {
    "name": "영등포구",
    "area": "seoul_sw",
-   "count": 222,
+   "count": 223,
    "center": [
     37.5264,
     126.8962
    ],
-   "with_location": 222,
+   "with_location": 223,
    "bbox": [
     37.4859,
     126.8822,
@@ -570,12 +570,12 @@
   "11650": {
    "name": "서초구",
    "area": "seoul_se",
-   "count": 405,
+   "count": 401,
    "center": [
     37.4837,
     127.0324
    ],
-   "with_location": 405,
+   "with_location": 401,
    "bbox": [
     37.4485,
     126.9822,
@@ -608,12 +608,12 @@
   "11710": {
    "name": "송파구",
    "area": "seoul_se",
-   "count": 315,
+   "count": 314,
    "center": [
     37.5145,
     127.1059
    ],
-   "with_location": 315,
+   "with_location": 314,
    "bbox": [
     37.4746,
     127.0731,
